@@ -7,6 +7,9 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   build-apk:
     name: Kompilasi Android APK (Offline)
@@ -14,32 +17,35 @@ jobs:
 
     steps:
       - name: Checkout Kode Sumber
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Cek Struktur File Root
+        run: ls -la
+
+      - name: Siapkan Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
 
       - name: Siapkan JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Siapkan Gradle Wrapper (Otomatis jika belum ada)
-        run: |
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.9
-          fi
-          chmod +x ./gradlew
-
-      - name: Setup Gradle Cache
+      - name: Siapkan Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: Build Debug APK (Langsung Instal di HP)
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Build Debug APK
+        run: gradle assembleDebug --stacktrace
 
       - name: Build Release APK
-        run: ./gradlew assembleRelease --stacktrace
+        run: gradle assembleRelease --stacktrace
 
-      - name: Unggah Hasil APK (Debug & Release)
-        uses: actions/upload-artifact@v4
+      - name: Unggah Hasil APK
+        uses: actions/upload-artifact@v5
         with:
           name: Beniago-APK
           path: |
