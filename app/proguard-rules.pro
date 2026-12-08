@@ -1,0 +1,5 @@
+-keep class com.beniago.app.data.db.** { *; }
+-keep class com.beniago.app.export.** { *; }
+-dontwarn org.apache.poi.**
+-dontwarn com.fasterxml.aalto.**
+-dontwarn javax.xml.stream.**
