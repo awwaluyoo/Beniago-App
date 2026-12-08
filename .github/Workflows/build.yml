@@ -1,4 +1,4 @@
-name: Build APK KasBisnis
+name: Build APK Beniago
 
 on:
   push:
