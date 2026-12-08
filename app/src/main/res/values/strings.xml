@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Beniago</string>
+    <string name="widget_name">Ringkasan &amp; Catat Cepat Beniago</string>
+    <string name="widget_description">Pantau saldo kas dan catat pemasukan atau pengeluaran secara offline langsung dari layar utama.</string>
+</resources>
